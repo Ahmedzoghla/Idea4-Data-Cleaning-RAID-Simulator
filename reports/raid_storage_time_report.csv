@@ -1,0 +1,4 @@
+RAID,Base Service Time (ms),Write Penalty,Estimated Storage Time (ms)
+RAID 0,75.696523,1,75.696523
+RAID 5,75.696523,4,302.786091
+RAID 6,75.696523,6,454.179136

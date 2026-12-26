@@ -1,0 +1,4 @@
+RAID,Raw Capacity (GB),Usable Capacity (GB),Redundancy Capacity (GB),Redundancy (%)
+RAID 0,800,800,0,0.0
+RAID 5,800,600,200,25.0
+RAID 6,800,400,400,50.0

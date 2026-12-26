@@ -1,0 +1,10 @@
+Metric,Value
+Original size (Bytes),2870009.0
+Cleaned size (Bytes),2881341.0
+Size difference (Bytes),-11332.0
+Space saved (%),-0.39
+Original / cleaned size ratio,0.9961
+Rows before cleaning,15002.0
+Rows after missing-value removal,15000.0
+Duplicates detected,2.0
+Rows/lines after cleaning,14998.0

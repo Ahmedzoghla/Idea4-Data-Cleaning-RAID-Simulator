@@ -1,0 +1,47 @@
+DATA CLEANING & RAID STORAGE EFFICIENCY REPORT
+================================================
+Source file: large_raid_test_dataset.csv
+Rows before cleaning: 15002
+Rows after removing missing values: 15000
+Duplicate rows detected and removed: 2
+Rows/lines after cleaning: 14998
+Original size (Bytes): 2870009
+Cleaned size (Bytes): 2881341
+Size difference (Bytes): -11332
+Space saved (%): -0.39
+Original / cleaned size ratio: 0.9961
+
+NOTE: Space saved is the file-size reduction after cleaning. The ratio is original size / cleaned size; this is not a compression algorithm.
+
+RAID CAPACITY
+  RAID  Raw Capacity (GB)  Usable Capacity (GB)  Redundancy Capacity (GB)  Redundancy (%)
+RAID 0                800                   800                         0             0.0
+RAID 5                800                   600                       200            25.0
+RAID 6                800                   400                       400            50.0
+
+RAID SIMULATION RESULTS
+           RunID   RAID  NumDisks  BlockSizeKB  TotalBlocks  TotalTime_s  IOPS_effective  Throughput_MBps  UsableCapacity_GB  DiskLoad_IOPS  Disk 1 blocks  Disk 2 blocks  Disk 3 blocks  Disk 4 blocks
+1797745462390931 RAID 0         4           64           44     0.042002     1047.576646        65.422612              800.0          400.0             11             11             11             11
+1797745462390931 RAID 5         4           64           44     8.643022        5.090812         0.317928              600.0          700.0             15             15             14             15
+1797745462390931 RAID 6         4           64           44     3.403394       12.928269         0.807388              400.0          900.0             22             22             22             22
+Virtual disk simulation completed using separate files for each disk.
+Each cleaned file was divided into 64 KB byte blocks. RAID 0 uses round-robin striping. RAID 5 uses (N-1) data blocks plus one XOR parity block per stripe, extending the supplied Lab 5 3+1 example to the selected disk count.
+RAID 6 uses genuine P/Q dual parity: P is XOR and Q uses GF(2^8) arithmetic.
+Timing measures local virtual-file creation; it is not physical RAID hardware performance.
+
+RAID 5 RECOVERY HISTORY
+No recovery runs recorded.
+
+ESTIMATED STORAGE TIME
+Transfer time (ms): 68.696523
+Average rotational latency (ms): 2.0
+Seek time (ms): 5
+Base service time (ms): 75.696523
+  RAID  Base Service Time (ms)  Write Penalty  Estimated Storage Time (ms)
+RAID 0               75.696523              1                    75.696523
+RAID 5               75.696523              4                   302.786091
+RAID 6               75.696523              6                   454.179136
+
+Storage-time values are theoretical estimates based on Lab 3 service time and Lab 5 write penalties.
+RAID 5 uses XOR parity and the recovery test verifies rebuilt disk records.
+RAID 6 simulation uses P/Q dual parity: P is XOR and Q uses GF(2^8) arithmetic. The helper function can rebuild up to two missing shards in a stripe.
